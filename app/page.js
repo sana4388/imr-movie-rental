@@ -1,69 +1,149 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+
+import { useState } from "react";
+
+const sampleMovies = [
+  {
+    id: 1,
+    title: "Inception",
+    actors: "Leonardo DiCaprio, Joseph Gordon-Levitt",
+    release_year: 2010,
+  },
+  {
+    id: 2,
+    title: "Interstellar",
+    actors: "Matthew McConaughey, Anne Hathaway",
+    release_year: 2014,
+  },
+  {
+    id: 3,
+    title: "The Dark Knight",
+    actors: "Christian Bale, Heath Ledger",
+    release_year: 2008,
+  },
+  {
+    id: 4,
+    title: "Titanic",
+    actors: "Leonardo DiCaprio, Kate Winslet",
+    release_year: 1997,
+  },
+  {
+    id: 5,
+    title: "Avatar",
+    actors: "Sam Worthington, Zoe Saldana",
+    release_year: 2009,
+  },
+  {
+    id: 6,
+    title: "The Avengers",
+    actors: "Robert Downey Jr., Chris Evans",
+    release_year: 2012,
+  },
+];
 
 export default function Home() {
+  const [movies] = useState(sampleMovies);
+  const [search, setSearch] = useState("");
+
+  const filteredMovies = movies.filter((movie) =>
+    `${movie.title} ${movie.actors}`
+      .toLowerCase()
+      .includes(search.toLowerCase())
+  );
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main>
+      <nav className="navbar">
+        <a href="#" className="logo">IMR<span>.</span></a>
+
+        <div className="nav-links">
+          <a href="#">Home</a>
+          <a href="#movies">Movies</a>
+          <a href="#about">About Us</a>
+          <a href="#contact">Contact</a>
+          <a href="#account">My Account</a>
+        </div>
+      </nav>
+
+      <section className="hero">
+        <p className="eyebrow">WELCOME TO IMR</p>
+        <h1>Your next favourite movie is waiting.</h1>
+        <p>
+          Explore our movie collection and discover something
+          great to watch.
+        </p>
+        <a href="#movies" className="hero-button">
+          Explore Movies
+        </a>
+      </section>
+
+      <section className="movies-section" id="movies">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">OUR COLLECTION</p>
+            <h2>Browse Movies</h2>
+            <p>Find your next movie night favourite.</p>
+          </div>
+          <span className="movie-count">
+            {filteredMovies.length} Movies
+          </span>
+        </div>
+
+        <input
+          className="search-input"
+          type="text"
+          placeholder="Search by movie title or actor..."
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
         />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.js</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+
+        <div className="movie-grid">
+          {filteredMovies.length > 0 ? (
+            filteredMovies.map((movie) => (
+              <article className="movie-card" key={movie.id}>
+                <div className="movie-poster">
+                  <span>IMR</span>
+                </div>
+
+                <div className="movie-info">
+                  <h3>{movie.title}</h3>
+                  <p><strong>Actors:</strong> {movie.actors}</p>
+                  <p><strong>Release Year:</strong> {movie.release_year}</p>
+                </div>
+              </article>
+            ))
+          ) : (
+            <p className="empty-message">No movies found.</p>
+          )}
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="about-section" id="about">
+        <h2>About IMR</h2>
+        <p>
+          Internet Movies Rental makes it easy to explore and
+          discover movies for your next movie night.
+        </p>
+      </section>
+
+      <footer className="footer" id="contact">
+        <div>
+          <h2>IMR<span>.</span></h2>
+          <p>Your destination for movie entertainment.</p>
         </div>
-      </main>
-    </div>
+
+        <div>
+          <h3>Contact Us</h3>
+          <p>Email: support@imr.com</p>
+          <p>Phone: (403) 555-0100</p>
+          <p>Calgary, Alberta, Canada</p>
+        </div>
+
+        <p className="copyright">
+          © 2026 Internet Movies Rental. All rights reserved.
+        </p>
+      </footer>
+    </main>
   );
 }
+
