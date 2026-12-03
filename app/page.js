@@ -8,36 +8,42 @@ const sampleMovies = [
     title: "Inception",
     actors: "Leonardo DiCaprio, Joseph Gordon-Levitt",
     release_year: 2010,
+    poster: "https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg",
   },
   {
     id: 2,
     title: "Interstellar",
     actors: "Matthew McConaughey, Anne Hathaway",
     release_year: 2014,
+    poster: "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
   },
   {
     id: 3,
     title: "The Dark Knight",
     actors: "Christian Bale, Heath Ledger",
     release_year: 2008,
+    poster: "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
   },
   {
     id: 4,
     title: "Titanic",
     actors: "Leonardo DiCaprio, Kate Winslet",
     release_year: 1997,
+    poster: "https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
   },
   {
     id: 5,
     title: "Avatar",
     actors: "Sam Worthington, Zoe Saldana",
     release_year: 2009,
+    poster: "https://image.tmdb.org/t/p/w500/gKY6q7SjCkAU6FqvqWybDYgUKIF.jpg",
   },
   {
     id: 6,
     title: "The Avengers",
     actors: "Robert Downey Jr., Chris Evans",
     release_year: 2012,
+    poster: "https://image.tmdb.org/t/p/w500/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg",
   },
 ];
 
@@ -84,6 +90,7 @@ export default function Home() {
             <h2>Browse Movies</h2>
             <p>Find your next movie night favourite.</p>
           </div>
+
           <span className="movie-count">
             {filteredMovies.length} Movies
           </span>
@@ -101,14 +108,19 @@ export default function Home() {
           {filteredMovies.length > 0 ? (
             filteredMovies.map((movie) => (
               <article className="movie-card" key={movie.id}>
-                <div className="movie-poster">
-                  <span>IMR</span>
-                </div>
+                <img
+                  className="movie-poster"
+                  src={movie.poster}
+                  alt={`${movie.title} movie poster`}
+                  loading="lazy"
+                />
 
                 <div className="movie-info">
                   <h3>{movie.title}</h3>
                   <p><strong>Actors:</strong> {movie.actors}</p>
-                  <p><strong>Release Year:</strong> {movie.release_year}</p>
+                  <p>
+                    <strong>Release Year:</strong> {movie.release_year}
+                  </p>
                 </div>
               </article>
             ))
@@ -146,4 +158,3 @@ export default function Home() {
     </main>
   );
 }
-
