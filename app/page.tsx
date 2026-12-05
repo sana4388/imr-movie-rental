@@ -1,10 +1,7 @@
 import MovieList from "@/components/MovieList";
+import { supabase } from "@/lib/supabase";
 
 export default function Home() {
-  async function signUp() {
-    await supabase.auth.signUp({ email, password });
-  }
-
   return (
     <main>
       <section className="hero">
@@ -31,3 +28,4 @@ export default function Home() {
     </main>
   );
 }
+
